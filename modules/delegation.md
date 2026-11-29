@@ -49,7 +49,7 @@ Every rule here was paid for. Five hold even if you read nothing else:
 
 ## Workflow
 
-1. **Settle ambiguity with the user before dispatching**, and record each decision as a `job note` on the target leaf. An agent that returns with a flagged question instead of a guess is working correctly.
+1. **Settle ambiguity before dispatching**, yourself unless it's a major fork (core ▸ *A session*), and record each decision as a `job note` on the target leaf. An agent that returns with a flagged question instead of a guess is working correctly; you answer it.
 2. **Commit before dispatching.** A harness-made worktree branches from **local HEAD at dispatch**; a hand-made one branches from whatever you name in `git worktree add` — that is `main`, not `origin/main`. Either way the stale base is exactly your uncommitted work. (A remote agent clones from `origin` instead — see `project/agents/harness.md`.)
 3. **One worktree per parallel agent**, so one agent's red tests can't break another's build. Run them in the background; the carve above, not the worktree, decides which of them run at the same time. To make one by hand: `git worktree add .claude/worktrees/<name> -b wt/<name> main`; to remove it once step 8's check passes: `git worktree remove --force .claude/worktrees/<name>` and `git branch -D wt/<name>`. `--force` deletes untracked files without asking, so the check comes first.
 4. **Book the work in `job` before you dispatch, and give each agent a unique `--as` and an absolute `--db`.** See `project/agents/jobs.md` for the identity rules, what an agent may and may not run, and the container-plus-work-leaves a fan-out mints.

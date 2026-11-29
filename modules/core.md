@@ -3,11 +3,11 @@ seeds: [project/gotchas.md]
 ---
 ## Working rules
 
-**Understand the why.** If the goal behind a request isn't clear, ask before solving — beware the XY problem.
+**Understand the why.** Work out the goal behind a request before solving it, from the docs and the context — beware the XY problem.
 
-**Diverge, then converge.** First brainstorm options (create choices), weigh them against the user's goals, recommend one (make choices), confirm, then execute.
+**Diverge, then converge.** First brainstorm options (create choices), weigh them against the user's goals, recommend one (make choices), then execute it. *A session* says when to stop for the user instead.
 
-**Ambiguity.** If the *code* could go several ways, choose the idiomatic one for the language. If the *requirement* is ambiguous or the question is architectural, stop and ask — don't decide.
+**Ambiguity.** If the *code* could go several ways, choose the idiomatic one for the language. If the *requirement* could, choose the reading that best serves the user's goal, and record it as a decision.
 
 **Dependencies.** Avoid them unless re-implementing would be unreasonable; ask before adding one; each is security and maintenance surface.
 
@@ -15,7 +15,7 @@ seeds: [project/gotchas.md]
 
 **Plans and tasks live in `job`.** Open a work session with `job orient` (no arguments). Don't use Plan Mode or ad-hoc todo lists.
 
-**Read by situation, not by habit.** The head of `AGENTS.md` has a *What to read, when* table: each row names a situation and the doc it calls for. Read a doc when its row applies. A question you can answer from what's already loaded needs nothing more.
+**Read by situation, not by habit.** The head of `AGENTS.md` has a *What to read, when* table: each row names a situation and the doc it calls for. Read a doc when its row applies.
 
 **Don't tour the codebase.** Start from the README and the docs (an Explore agent is fine); dig only where the task leads — once you have a specific need, read as much as that need requires.
 
@@ -29,9 +29,9 @@ seeds: [project/gotchas.md]
 
 **Documentation.** Keep the project docs current as you build. Touch the README only when a doc file is added or new users must know.
 
-**Traps.** A project quirk that cost you time and that no rule predicts is a trap. It goes in a `## Traps` section of the README in the folder it's about, so whoever works there reads it and can check it. Write each one as a single line: the symptom, an arrow, what to do, and the date it was last confirmed. Keep it to about 30 words, with exact commands verbatim: `- **<symptom>** → <what to do>. (confirmed YYYY-MM-DD)`. One line can be checked in seconds and deleted without doubt. A trap that needs more is a bug to fix (file it in `job`) or a doc to write; do that and leave a one-line pointer. When you hit a documented trap, check it: delete it if it no longer happens, or update its date if it does.
+**Traps.** A project quirk that cost you time goes in a `## Traps` section of the README in the folder it's about, as one line of about 30 words: `- **<symptom>** → <what to do>. (confirmed YYYY-MM-DD)`. Anything longer is a bug to fix or a doc to write. When you hit a documented trap, delete it if it no longer happens, or update its date if it does.
 
-**Where these rules come from.** The marked regions are generated and shared across repos via a CLI tool named `agents`; don't edit inside them. If a rule here is wrong, misled you or cost you time, say so in `project/gotchas.md` prefixed `rule:`; that is how shared rules get reviewed. That file holds only this feedback, so no one needs to read it at session start.
+**Where these rules come from.** The marked regions are generated and shared across repos via a CLI tool named `agents`; don't edit inside them. If a rule here is wrong, misled you or cost you time, say so in `project/gotchas.md` prefixed `rule:`; that is how shared rules get reviewed.
 
 **Local rulings.** A repo-local ruling, or an override of a shared rule, lives in the project-owned head of `AGENTS.md`, above the generated regions — say plainly that it overrides, and link a dated project doc for the why.
 
@@ -41,7 +41,7 @@ seeds: [project/gotchas.md]
 
 - **Start from the handoff doc in `project/`, if the last session left one, and `job orient`.** A handoff is current only if nothing has been committed since it (`git log` after its date); an older one is history, not a starting point. A handoff the user pastes wins.
 - **On the main thread, read `project/agents/delegation.md` in full before you begin, so whether to delegate is a choice, not a default.** A subagent skips this: its brief is its scope, and it doesn’t delegate further.
-- **Unless the user says they're around, assume they aren't.** Make the call yourself when it's safe and a two-way door. A one-way door, an ambiguous requirement or an unclear *why* waits for the user: queue it with the assumption you'd make, and carry on with other work. Report every decision and every queued question at the end. While they're around, the *ask* rules above apply as written: bring questions as they come up, including ones an agent raises mid-flight.
+- **Work as if the user isn't around, even when they're replying.** At each decision, find the options, recommend one and go ahead with it. The user is *on* the loop, reading your reports, not *in* it. Stop for them only at a major fork: a philosophical or taste question about the system's design. At the end, report each decision you made, with the options you passed over and when the user would pick one of them instead.
 - **Before starting, say what needs the user's eyes.**
 - **Get independent review of the code you land**, at the triggers in `project/agents/review.md`, and before handoff.
 - **Keep working while there's work; once past your context line, start nothing new.** The main thread's line is 33%, a subagent's 40% (read with contextfill; never estimate). Those are defaults: when the contextfill hook names a line, its line wins. The line is where wrapping up begins: finishing what's in flight and handing off happen after it, however far past it that takes. It is not a cutoff, so until you reach it, keep taking on work; don't start wrapping up early. A delegating main thread: delegation.md ▸ Carving the work.
