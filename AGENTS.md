@@ -17,7 +17,7 @@ You are working on `agents-md`, the shared house rules for coding agents: the ma
 
 This file is itself rendered from these modules by the tool (`agents sync` here must always be a no-op) — the regions below are what every managed repo receives.
 
-<!-- agents:begin core@2b420a -->
+<!-- agents:begin core@2a7a02 -->
 ## Working rules
 
 **Understand the why.** Work out the goal behind a request before solving it, from the docs and the context — beware the XY problem.
@@ -50,7 +50,7 @@ This file is itself rendered from these modules by the tool (`agents sync` here 
 
 **Where these rules come from.** The marked regions are generated and shared across repos via a CLI tool named `agents`; don't edit inside them. If a rule here is wrong, misled you or cost you time, say so in `project/gotchas.md` prefixed `rule:`; that is how shared rules get reviewed.
 
-**Local rulings.** A repo-local ruling, or an override of a shared rule, lives in the project-owned head of `AGENTS.md`, above the generated regions — say plainly that it overrides, and link a dated project doc for the why.
+**Local rulings.** A repo-local ruling, or an override of a shared rule, lives in the project-owned head of `AGENTS.md`, above the generated regions. Keep these extremely concise and directive.
 
 **American English.** Write American English everywhere; code, comments, docs, commit messages, memories: color, behavior, center, -ize, labeled, gray, catalog. Keep an external API's own spelling as-is (e.g. Apple's `isCancelled`).
 
