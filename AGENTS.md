@@ -2,11 +2,14 @@
 
 You are working on `agents-md`, the shared house rules for coding agents: the markdown modules in `modules/` and the files in `templates/` that the [`agents`](https://github.com/bensyverson/agents) CLI renders into every managed repo's `AGENTS.md`. The modules are the product. There is no code here; the tool lives in its own repo.
 
-## Documentation
+## What to read, when
 
-- [README.md](README.md) — what this repo is, how to use it as a source, and the rollout loop
-- [modules/](modules/) — the shared rules themselves; [templates/](templates/) — files seeded into managed repos
-- The module format and every verb: [DOCS.md](https://github.com/bensyverson/agents/blob/main/DOCS.md) in the tool's repo
+| When you're about to… | Read |
+|---|---|
+| use this repo as a source, or roll a change out | [README.md](README.md) |
+| change a rule | the module in [modules/](modules/), and any `rule:` feedback in [project/gotchas.md](project/gotchas.md) |
+| change a file seeded into managed repos | [templates/](templates/) |
+| write module frontmatter or use an `agents` verb | [DOCS.md](https://github.com/bensyverson/agents/blob/main/DOCS.md) in the tool's repo |
 
 ## Confidentiality
 
@@ -14,7 +17,7 @@ You are working on `agents-md`, the shared house rules for coding agents: the ma
 
 This file is itself rendered from these modules by the tool (`agents sync` here must always be a no-op) — the regions below are what every managed repo receives.
 
-<!-- agents:begin core@c84939 -->
+<!-- agents:begin core@a4416a -->
 ## Working rules
 
 **Understand the why.** If the goal behind a request isn't clear, ask before solving — beware the XY problem.
@@ -27,7 +30,9 @@ This file is itself rendered from these modules by the tool (`agents sync` here 
 
 **TDD, strictly red/green.** Write tests for every case and every new method first, watch them *all* fail, then implement. A test that is green during red tests nothing — remove or rewrite it. If an existing test must change to pass because the behavior or expectation has changed, explain why clearly. Every bug fix starts with a regression test.
 
-**Plans and tasks live in `job`.** Open every session with `job orient` (no arguments), then read `project/gotchas.md` — while reading, prune it: delete any entry that's now fixed, obvious, or a general rule, marking it `rule:` first if it's general. Don't use Plan Mode or ad-hoc todo lists.
+**Plans and tasks live in `job`.** Open a work session with `job orient` (no arguments). Don't use Plan Mode or ad-hoc todo lists.
+
+**Read by situation, not by habit.** The head of `AGENTS.md` has a *What to read, when* table: each row names a situation and the doc it calls for. Read a doc when its row applies. A question you can answer from what's already loaded needs nothing more.
 
 **Don't tour the codebase.** Start from the README and the docs (an Explore agent is fine); dig only where the task leads — once you have a specific need, read as much as that need requires.
 
@@ -41,9 +46,9 @@ This file is itself rendered from these modules by the tool (`agents sync` here 
 
 **Documentation.** Keep the project docs current as you build. Touch the README only when a doc file is added or new users must know.
 
-**Gotchas.** When a project quirk costs you time and no rule predicts it, append it to `project/gotchas.md`. If a rule in this file was wrong or misled you, record that there too, prefixed `rule:`.
+**Traps.** A project quirk that cost you time and that no rule predicts is a trap. It goes in a `## Traps` section of the README in the folder it's about, so whoever works there reads it and can check it. Write each one as a single line: the symptom, an arrow, what to do, and the date it was last confirmed. Keep it to about 30 words, with exact commands verbatim: `- **<symptom>** → <what to do>. (confirmed YYYY-MM-DD)`. One line can be checked in seconds and deleted without doubt. A trap that needs more is a bug to fix (file it in `job`) or a doc to write; do that and leave a one-line pointer. When you hit a documented trap, check it: delete it if it no longer happens, or update its date if it does.
 
-**Where these rules come from.** The marked regions are generated and shared across repos via a CLI tool named `agents`; don't edit inside them. If a rule here is wrong or cost you time, say so in `project/gotchas.md` prefixed `rule:`; that is how shared rules get reviewed.
+**Where these rules come from.** The marked regions are generated and shared across repos via a CLI tool named `agents`; don't edit inside them. If a rule here is wrong, misled you or cost you time, say so in `project/gotchas.md` prefixed `rule:`; that is how shared rules get reviewed. That file holds only this feedback, so no one needs to read it at session start.
 
 **Local rulings.** A repo-local ruling, or an override of a shared rule, lives in the project-owned head of `AGENTS.md`, above the generated regions — say plainly that it overrides, and link a dated project doc for the why.
 
@@ -53,7 +58,7 @@ This file is itself rendered from these modules by the tool (`agents sync` here 
 
 - **Start from the handoff doc in `project/`, if the last session left one, and `job orient`.** A handoff is current only if nothing has been committed since it (`git log` after its date); an older one is history, not a starting point. A handoff the user pastes wins.
 - **On the main thread, read `project/agents/delegation.md` in full before you begin, so whether to delegate is a choice, not a default.** A subagent skips this: its brief is its scope, and it doesn’t delegate further.
-- **Unless the user says they're around, assume they aren't.** Make the call yourself when it's safe and a two-way door, queue the rest, and report every decision at the end. While they're around, bring questions as they come up, including ones an agent raises mid-flight.
+- **Unless the user says they're around, assume they aren't.** Make the call yourself when it's safe and a two-way door. A one-way door, an ambiguous requirement or an unclear *why* waits for the user: queue it with the assumption you'd make, and carry on with other work. Report every decision and every queued question at the end. While they're around, the *ask* rules above apply as written: bring questions as they come up, including ones an agent raises mid-flight.
 - **Before starting, say what needs the user's eyes.**
 - **Get independent review of the code you land**, at the triggers in `project/agents/review.md`, and before handoff.
 - **Keep working while there's work; once past your context line, start nothing new.** The main thread's line is 33%, a subagent's 40% (read with contextfill; never estimate). Those are defaults: when the contextfill hook names a line, its line wins. The line is where wrapping up begins: finishing what's in flight and handing off happen after it, however far past it that takes. It is not a cutoff, so until you reach it, keep taking on work; don't start wrapping up early. A delegating main thread: delegation.md ▸ Carving the work.

@@ -5,7 +5,7 @@ when: The first time a tool call is refused or denied, and before briefing a sub
 ---
 # Harness facts
 
-Facts about the tool an agent runs *inside*, not about this project — they are identical in every repo, which is why they are not in `project/gotchas.md`. One section per harness; today there is only Claude Code. Read this the first time a call fails with a permission error or a refusal you did not expect: none of these failures names the harness, which is exactly what makes them expensive.
+Facts about the tool an agent runs *inside*, not about this project — they are identical in every repo, which is why they are not in any folder's Traps. One section per harness; today there is only Claude Code. Read this the first time a call fails with a permission error or a refusal you did not expect: none of these failures names the harness, which is exactly what makes them expensive.
 
 ## Claude Code
 

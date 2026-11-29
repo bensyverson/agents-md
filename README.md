@@ -36,7 +36,7 @@ make diff                   # review hand-edits and rule feedback from every reg
 
 - `modules/` — the shared rules, one markdown file per module
 - `templates/` — files seeded into managed repos (`templates/head.md` seeds a fresh `AGENTS.md` head)
-- `project/` — notes about this repo, including `gotchas.md`
+- `project/` — notes about this repo, including `gotchas.md` (feedback on the rules)
 
 ---
 

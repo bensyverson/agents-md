@@ -4,8 +4,10 @@ IMPORTANT: As you implement features, keep the documentation in <docs path> up t
 
 <One paragraph: what this project is, for whom, and the shape of the code.>
 
-## Documentation
+## What to read, when
 
-- [README.md](README.md) — <what it covers>
-- [project/](project/) — dated plans, findings and decisions; <name the current plan>
-- <other docs, one line each>
+| When you're about to… | Read |
+|---|---|
+| <a situation> | <the doc it calls for> |
+| work in `<folder>/` | `<folder>/README.md`, including its Traps |
+| start or resume tracked work | `job orient`, and the latest handoff in `project/` |

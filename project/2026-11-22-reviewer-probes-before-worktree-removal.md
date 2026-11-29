@@ -1,5 +1,7 @@
 # Proposal: a reviewer's probes are integrated before its worktree is removed, 2026-11-22
 
+> **2026-11-29 — wording landed; the guard is still open.** `modules/review.md` ▸ Fixes now treats a reviewer's probes *and quick fixes* as its deliverable (reviewers may now fix small findings themselves, which raises the stakes of losing a worktree), and `delegation.md` steps 3 and 8 make removal wait on the `status --porcelain` check. The removal script below is not built; it belongs to the `agents` CLI.
+
 **Status:** proposed, not yet in `modules/`. It came from a managed repo, a compiler toolchain run by one integrating main thread with several worktree subagents at a time; there the matching `rule:` entry is in its `project/gotchas.md` (2026-11-22). Touches `modules/review.md` ▸ Fixes and `modules/delegation.md` ▸ Workflow steps 3 and 8.
 
 ## What happened

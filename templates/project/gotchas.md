@@ -1,10 +1,8 @@
-# Gotchas
+# Rule feedback
 
-Project-specific traps that cost real time and that no general rule predicts. Read at session start; append when you hit one.
+Feedback on the shared rules in `AGENTS.md`: a rule that was wrong, misled you or cost you time. Prefix each entry `rule:`. Entries are harvested when the shared rules are reviewed, then deleted. Nobody reads this at session start.
 
-- **Fix at the source when you can.** A gotcha is a bug report on our tooling, not a permanent fact — if it can be fixed in code, file it in `job` and fix it instead of recording it here.
-- **Delete anything that becomes obvious, gets fixed, or stops recurring.** Keep this list short; a long list is one nobody reads.
-- **Feedback about `AGENTS.md` itself** — a rule that was wrong, misread, or cost time — goes here too, prefixed `rule:`. It is harvested when the shared rules are reviewed.
+Project traps don't go here. They live as one-line entries in the `## Traps` section of the README in the folder they're about (`AGENTS.md` ▸ Traps).
 
 Format: one dated H2 headline, then one paragraph. If an entry needs more than that, it's a finding — write it as a dated doc under `project/` and link it from the paragraph.
 
